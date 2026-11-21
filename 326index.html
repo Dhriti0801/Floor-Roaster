@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Weekly shift roster and dining section allocation for restaurant staff.">
+  <title>Floor Roster – Restaurant Shift & Section Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Floor Roster</h1>
+    <p>Plan the week, fill every section, settle swaps.</p>
+    <nav aria-label="Page sections">
+      <a href="#roster-sec">Weekly roster</a>
+      <a href="#sections-sec">Sections</a>
+      <a href="#hours-sec">Hours</a>
+      <a href="#swap-sec">Swaps</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+
+    <section class="panel" aria-labelledby="assign-h">
+      <h2 id="assign-h">Assign a shift</h2>
+      <form id="assignForm" class="row" novalidate>
+        <label>Staff <select id="aStaff"></select></label>
+        <label>Day <select id="aDay"></select></label>
+        <label>Shift <select id="aShift"></select></label>
+        <label id="secWrap">Section
+          <select id="aSection">
+            <option value="A">Section A: Booths</option>
+            <option value="B">Section B: Patio</option>
+          </select>
+        </label>
+        <button type="submit">Assign shift</button>
+      </form>
+    </section>
+
+    <section class="panel" id="roster-sec" aria-labelledby="roster-h">
+      <h2 id="roster-h">Weekly roster</h2>
+      <p class="hint">Each cell shows staff assigned out of staff needed. Friday and Saturday dinners need the most people.</p>
+      <div class="scroll"><table id="roster"></table></div>
+    </section>
+
+    <section class="panel" id="sections-sec" aria-labelledby="sec-h">
+      <h2 id="sec-h">Section allocation</h2>
+      <div class="row">
+        <label>Day <select id="mDay"></select></label>
+        <label>Shift <select id="mShift"></select></label>
+      </div>
+      <div id="matrix" class="matrix"></div>
+    </section>
+
+    <section class="panel" id="hours-sec" aria-labelledby="hours-h">
+      <h2 id="hours-h">Staff and weekly hours</h2>
+      <div class="scroll"><table id="hours"></table></div>
+      <h3>Add staff member</h3>
+      <form id="staffForm" class="row" novalidate>
+        <label>Name <input id="sName" type="text" placeholder="e.g. Rohan Verma" autocomplete="off"></label>
+        <label>Role <select id="sRole"></select></label>
+        <button type="submit">Add staff</button>
+      </form>
+    </section>
+
+    <section class="panel" id="swap-sec" aria-labelledby="swap-h">
+      <h2 id="swap-h">Shift swap requests</h2>
+      <form id="swapForm" class="row" novalidate>
+        <label>Requested by <select id="wStaff"></select></label>
+        <label>Shift to hand over <select id="wShift"></select></label>
+        <label>Peer to cover <select id="wPeer"></select></label>
+        <label>Reason <input id="wNote" type="text" maxlength="60" placeholder="Optional"></label>
+        <button type="submit">Request swap</button>
+      </form>
+      <ul id="swaps" class="swaps"></ul>
+    </section>
+
+    <button id="resetBtn" class="ghost" type="button">Reset demo data</button>
+  </main>
+
+  <footer>CSE326 Internet Programming – CA1 project. Data is saved in your browser (localStorage).</footer>
+  <script src="script.js"></script>
+</body>
+</html>
